@@ -1,5 +1,10 @@
 # Roadmap
 
+## December Early-Bird specials
+- [x] Add December Early-Bird offers for 8 AM–2 PM: $5 off 60 minutes (eb25), $10 off 75 minutes (eb210), and $15 off 90 minutes (eb215).
+- [x] Remove the end date and automatic expiration; the therapist will decide when to replace these specials.
+- [x] Verify offer rules and the Specials page on desktop and phone.
+
 ## Swedish body-work description
 - [x] Rewrite the What Is page in plain Swedish body-work language, without energy-channel, acupoint, or medical-outcome wording.
 - [x] Verify the rewritten page in the preview.
