@@ -1,5 +1,9 @@
 # Roadmap
 
+## Selected owner availability security warning
+- [x] Restrict owner availability records to owners while preserving the public chat indicator.
+- [x] Verify denied public reads and working visitor chat; resolve only the selected finding.
+
 ## December Early-Bird specials
 - [x] Add December Early-Bird offers for 8 AM–2 PM: $5 off 60 minutes (eb25), $10 off 75 minutes (eb210), and $15 off 90 minutes (eb215).
 - [x] Remove the end date and automatic expiration; the therapist will decide when to replace these specials.

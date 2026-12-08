@@ -27,6 +27,7 @@ export type Database = {
           user_message: string
           visitor_token: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_reply?: string | null
           created_at?: string
@@ -60,6 +61,7 @@ export type Database = {
           last_seen: string
           offline_until: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           is_online?: boolean
@@ -81,6 +83,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -102,17 +105,18 @@ export type Database = {
           id: string
           ip_address: string | null
           last_seen: string
-          pages: Json
+          pages: NonNullable<Json>
           user_agent: string | null
           visitor_token: string
         }
+        ComputedFields: never
         Insert: {
           current_page?: string | null
           first_seen?: string
           id?: string
           ip_address?: string | null
           last_seen?: string
-          pages?: Json
+          pages?: NonNullable<Json>
           user_agent?: string | null
           visitor_token: string
         }
@@ -122,7 +126,7 @@ export type Database = {
           id?: string
           ip_address?: string | null
           last_seen?: string
-          pages?: Json
+          pages?: NonNullable<Json>
           user_agent?: string | null
           visitor_token?: string
         }
@@ -137,6 +141,7 @@ export type Database = {
           updated_at: string
           visitor_token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
