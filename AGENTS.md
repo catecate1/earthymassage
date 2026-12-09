@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Identify service cards by both title and duration, so options sharing a name remain distinct when reordered or removed.
+
 - Apply seasonal header artwork through PageHeader and button colors through shared Button variants and semantic CSS tokens; this keeps seasonal changes consistent without recoloring unrelated content.
 
 - Render seasonal falling artwork through one shared, pointer-transparent overlay in App, using bundled or inline SVG artwork and CSS-only motion; this keeps every page consistent without dependencies or interaction interference.

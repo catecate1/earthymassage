@@ -80,10 +80,10 @@ const Services = () => {
               </div>
             </motion.div>
 
-            <div className="space-y-4">
+            <div key="services-by-duration" className="space-y-4">
               {services.map((s, i) => (
                 <motion.div
-                  key={s.title}
+                  key={`${s.title}-${s.duration}`}
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
