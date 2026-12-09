@@ -81,8 +81,8 @@ const Services = () => {
                   alt="Man resting face down with a towel covering his hips and steaming hot towels on his back and legs"
                   className="rounded-lg shadow-card w-full object-cover"
                 />
-                <p className="text-center text-sm font-body text-muted-foreground">
-                  Optional hot towels
+                <p className="text-center text-lg font-body text-muted-foreground">
+                  Optional Hot Towels
                 </p>
               </div>
             </motion.div>
