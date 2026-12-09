@@ -39,13 +39,6 @@ const services = [
   },
   {
     title: "Foot Reflexology",
-    duration: "30 min",
-    price: "$30",
-    description: "A focused session for the feet using gentle pressure on reflex points to encourage relaxation and whole-body balance.",
-    popular: false,
-  },
-  {
-    title: "Foot Reflexology",
     duration: "60 min",
     price: "$60",
     description: "A longer, more thorough foot reflexology session with extra time to soften tired feet and support overall calm.",
