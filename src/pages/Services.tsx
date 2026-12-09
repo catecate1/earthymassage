@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 
-import hotTowelsImage from "@/assets/services-room-covered-hips.png.asset.json";
+import hotTowelsImage from "@/assets/services-head-near.png.asset.json";
 
 const services = [
   {
