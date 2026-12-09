@@ -77,7 +77,7 @@ const Services = () => {
             >
               <div className="space-y-6">
                 <img
-                  src={hotTowelsImage.url}
+                  src={new URL(hotTowelsImage.url, "https://earthymassage.lovable.app").href}
                   alt="Man resting face down with a towel covering his hips and steaming hot towels on his back and legs"
                   className="rounded-lg shadow-card w-full object-cover"
                 />

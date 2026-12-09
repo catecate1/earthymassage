@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Resolve Lovable asset-pointer paths against the published Lovable origin for externally hosted pages; relative asset paths do not exist on the Apache host.
+
 - Identify service cards by both title and duration, so options sharing a name remain distinct when reordered or removed.
 
 - Apply seasonal header artwork through PageHeader and button colors through shared Button variants and semantic CSS tokens; this keeps seasonal changes consistent without recoloring unrelated content.
