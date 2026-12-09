@@ -82,7 +82,7 @@ const Services = () => {
                   className="rounded-lg shadow-card w-full object-cover"
                 />
                 <p className="text-center text-sm font-body text-muted-foreground">
-                  Optional hot towels — available when booking.
+                  Optional hot towels
                 </p>
               </div>
             </motion.div>
