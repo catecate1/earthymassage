@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 
-import massageRoom from "@/assets/massage-room.jpg";
+import hotTowelsImage from "@/assets/services-hot-towels-man.png.asset.json";
 
 const services = [
   {
@@ -77,8 +77,8 @@ const Services = () => {
             >
               <div className="space-y-6">
                 <img
-                  src={massageRoom}
-                  alt="Massage table and treatment room"
+                  src={hotTowelsImage.url}
+                  alt="Man resting face down with a towel covering his hips and steaming hot towels on his back and legs"
                   className="rounded-lg shadow-card w-full object-cover"
                 />
               </div>
