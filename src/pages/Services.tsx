@@ -10,27 +10,6 @@ import hotTowelsImage from "@/assets/services-room-covered-hips.png.asset.json";
 
 const services = [
   {
-    title: "Soft Touch Body-Work",
-    duration: "60 min",
-    price: "$60",
-    description: "A quiet, no-talking session of whisper-soft touch and gentle, rhythmic sounds to settle the nervous system and invite deep, dreamy relaxation.",
-    popular: false,
-  },
-  {
-    title: "Foot Reflexology",
-    duration: "30 min",
-    price: "$30",
-    description: "A focused session for the feet using gentle pressure on reflex points to encourage relaxation and whole-body balance.",
-    popular: false,
-  },
-  {
-    title: "Foot Reflexology",
-    duration: "60 min",
-    price: "$60",
-    description: "A longer, more thorough foot reflexology session with extra time to soften tired feet and support overall calm.",
-    popular: false,
-  },
-  {
     title: "Swedish Body-Work",
     duration: "60 min",
     price: "$60",
@@ -49,6 +28,27 @@ const services = [
     duration: "90 min",
     price: "$105",
     description: "An indulgent session allowing extra time for each section of the body including the feet.",
+    popular: false,
+  },
+  {
+    title: "Soft Touch Body-Work",
+    duration: "60 min",
+    price: "$60",
+    description: "A quiet, no-talking session of whisper-soft touch and gentle, rhythmic sounds to settle the nervous system and invite deep, dreamy relaxation.",
+    popular: false,
+  },
+  {
+    title: "Foot Reflexology",
+    duration: "30 min",
+    price: "$30",
+    description: "A focused session for the feet using gentle pressure on reflex points to encourage relaxation and whole-body balance.",
+    popular: false,
+  },
+  {
+    title: "Foot Reflexology",
+    duration: "60 min",
+    price: "$60",
+    description: "A longer, more thorough foot reflexology session with extra time to soften tired feet and support overall calm.",
     popular: false,
   },
 ];
