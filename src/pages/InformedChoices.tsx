@@ -42,7 +42,7 @@ const sections = [
   {
     icon: Clock,
     title: "Same Day",
-    text: "Same day appointments are usually available.  Give yourself a two (2) hour lead time.",
+    text: "Same day appointments are usually available.  Give yourself a one to two hour lead time.",
   },
 ];
 
