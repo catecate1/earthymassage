@@ -1,5 +1,10 @@
 # Roadmap
 
+## New December special
+- [x] Replace the December Early-Bird offer with $10 off 60 minutes (eb102), $15 off 75 minutes (152), and $20 off 90 minutes (eb220).
+- [x] Show “Begins December 14,” without early-bird hours or an end date; retain the Loyalty Reward below.
+- [x] Verify updated offers and placement in the preview and tests.
+
 ## Selected owner availability security warning
 - [x] Restrict owner availability records to owners while preserving the public chat indicator.
 - [x] Verify denied public reads and working visitor chat; resolve only the selected finding.

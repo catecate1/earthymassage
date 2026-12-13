@@ -7,10 +7,8 @@ import PageHeader from "@/components/PageHeader";
 import DiscountWheel from "@/components/DiscountWheel";
 import { isWheelLive } from "@/lib/discount-wheel";
 import {
-  DECEMBER_EARLY_BIRD_OFFERS,
-  DECEMBER_EARLY_BIRD_START_MINUTE,
-  DECEMBER_EARLY_BIRD_END_MINUTE,
-  isDecemberEarlyBirdLive,
+  DECEMBER_SPECIAL_OFFERS,
+  DECEMBER_SPECIAL_START_DATE,
 } from "@/lib/december-early-bird-special";
 import {
   PRICE_MATCH_PRICE,
@@ -50,7 +48,6 @@ const Specials = () => {
 
       <section className="py-16 bg-background">
         <div className="container">
-          {isDecemberEarlyBirdLive() && (
             <div className="max-w-xl mx-auto mb-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -58,12 +55,12 @@ const Specials = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
                 className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
-                <h3 className="font-display text-xl text-foreground mb-2">December Early-Bird Special</h3>
+                <h3 className="font-display text-xl text-foreground mb-2">December Special</h3>
                 <p className="text-muted-foreground font-body text-sm mb-6">
-                  Between {DECEMBER_EARLY_BIRD_START_MINUTE / 60}:00 AM and {DECEMBER_EARLY_BIRD_END_MINUTE / 60 - 12}:00 PM.
+                  Begins {DECEMBER_SPECIAL_START_DATE}.
                 </p>
                 <div className="divide-y divide-border/30">
-                  {DECEMBER_EARLY_BIRD_OFFERS.map((offer) => (
+                  {DECEMBER_SPECIAL_OFFERS.map((offer) => (
                     <div key={offer.code} className="py-5 first:pt-0 last:pb-0">
                       <h4 className="font-display text-lg text-foreground mb-2">
                         {offer.minutes} Minute Swedish Body-Work
@@ -77,7 +74,6 @@ const Specials = () => {
                 </div>
               </motion.div>
             </div>
-          )}
 
           <div className="grid md:grid-cols-1 gap-8 max-w-xl mx-auto">
             <div
