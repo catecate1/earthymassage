@@ -17,6 +17,7 @@ export type Database = {
       chat_logs: {
         Row: {
           ai_reply: string | null
+          client_request_id: string | null
           created_at: string
           customer_email: string | null
           id: string
@@ -31,6 +32,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           ai_reply?: string | null
+          client_request_id?: string | null
           created_at?: string
           customer_email?: string | null
           id?: string
@@ -44,6 +46,7 @@ export type Database = {
         }
         Update: {
           ai_reply?: string | null
+          client_request_id?: string | null
           created_at?: string
           customer_email?: string | null
           id?: string

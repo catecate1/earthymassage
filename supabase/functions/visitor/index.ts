@@ -40,19 +40,44 @@ Deno.serve(async (req) => {
       const message = String(body.message ?? "").trim().slice(0, 2000);
       if (!message) return json({ error: "empty" }, 400);
       const trap = String(body.website ?? "").trim();
+      if (trap) return json({ ok: true });
       const customerEmail = normalizeCustomerEmail(body.email);
-      if (!trap && !customerEmail) return json({ error: "valid email required" }, 400);
+      if (!customerEmail) return json({ error: "valid email required" }, 400);
+      const requestedId = String(body.clientRequestId ?? "");
+      if (requestedId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedId)) {
+        return json({ error: "bad request id" }, 400);
+      }
+      const clientRequestId = requestedId || crypto.randomUUID();
+      const requestFields = "id, visitor_token, customer_email, user_message";
+      const getExistingRequest = async () => {
+        const { data, error } = await db.from("chat_logs").select(requestFields).eq("client_request_id", clientRequestId).maybeSingle();
+        if (error) throw error;
+        return data;
+      };
+      const isSameRequest = (chat: { visitor_token: string | null; customer_email: string | null; user_message: string } | null) =>
+        !!chat && chat.visitor_token === token && chat.customer_email === customerEmail && chat.user_message === message;
+
+      const existing = await getExistingRequest();
+      if (existing) {
+        if (!isSameRequest(existing)) return json({ error: "request already used" }, 409);
+        return json({ ok: true });
+      }
+
       const { data: st } = await db.from("owner_status").select("is_online").eq("id", true).maybeSingle();
       const { data: inserted, error: insertError } = await db.from("chat_logs").insert({
         visitor_token: token,
         ip_address: ip,
         user_agent: ua,
         customer_email: customerEmail,
+        client_request_id: clientRequestId,
         user_message: message,
         owner_online: !!st?.is_online,
       }).select("id").single();
+      if (insertError?.code === "23505") {
+        const retry = await getExistingRequest();
+        if (isSameRequest(retry)) return json({ ok: true });
+      }
       if (insertError) throw insertError;
-      if (trap) return json({ ok: true });
 
       const notification = await notifyOwner(
         {

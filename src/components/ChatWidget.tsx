@@ -18,6 +18,7 @@ const ChatWidget = () => {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const requestRef = useRef<{ id: string; email: string; message: string } | null>(null);
 
   const isAdmin = location.pathname.startsWith("/admin");
 
@@ -47,15 +48,21 @@ const ChatWidget = () => {
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     const customerEmail = normalizeCustomerEmail(email);
-    if (!text.trim() || !customerEmail) return;
+    const message = text.trim();
+    if (!message || !customerEmail) return;
+    if (requestRef.current?.email !== customerEmail || requestRef.current?.message !== message) {
+      requestRef.current = { id: crypto.randomUUID(), email: customerEmail, message };
+    }
+    const clientRequestId = requestRef.current!.id;
     setSending(true);
     setError("");
     try {
-      const { data, error: sendError } = await callVisitor({ action: "send", email: customerEmail, message: text, website: trap });
+      const { data, error: sendError } = await callVisitor({ action: "send", clientRequestId, email: customerEmail, message, website: trap });
       if (sendError || data?.error) {
         setError("Your message wasn't sent. Please try again or call 413-327-8496.");
         return;
       }
+      requestRef.current = null;
       setText("");
       poll();
     } catch {
