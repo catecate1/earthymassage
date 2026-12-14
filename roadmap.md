@@ -1,5 +1,9 @@
 # Roadmap
 
+## December early-bird hours
+- [x] Restore the early-bird name and 8 AM–2 PM hours without changing discounts, codes, beginning date, or Loyalty Reward.
+- [x] Verify the hours in the preview and the specials tests.
+
 ## Email-only chat alerts
 - [x] Keep existing email notifications and record the owner's decision to skip texting for now.
 - [x] Stop the texting setup; no messaging connection or text-alert code was added.

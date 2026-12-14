@@ -9,6 +9,7 @@ import { isWheelLive } from "@/lib/discount-wheel";
 import {
   DECEMBER_SPECIAL_OFFERS,
   DECEMBER_SPECIAL_START_DATE,
+  DECEMBER_SPECIAL_HOURS,
 } from "@/lib/december-early-bird-special";
 import {
   PRICE_MATCH_PRICE,
@@ -55,9 +56,10 @@ const Specials = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
                 className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
-                <h3 className="font-display text-xl text-foreground mb-2">December Special</h3>
+                <h3 className="font-display text-xl text-foreground mb-2">December Early-Bird Special</h3>
                 <p className="text-muted-foreground font-body text-sm mb-6">
-                  Begins {DECEMBER_SPECIAL_START_DATE}.
+                  Begins {DECEMBER_SPECIAL_START_DATE}.<br />
+                  {DECEMBER_SPECIAL_HOURS}
                 </p>
                 <div className="divide-y divide-border/30">
                   {DECEMBER_SPECIAL_OFFERS.map((offer) => (
