@@ -1,5 +1,10 @@
 # Roadmap
 
+## Business-line text alerts for chat
+- [x] Record the owner's choice of both email and text alerts; keep existing email alerts.
+- [ ] Connect Twilio for automated text alerts to 413-327-8496 (waiting for the owner to connect the service).
+- [ ] Add and verify text alerts once the connection and sending number are available.
+
 ## Chat customer email and owner alerts
 - [x] Require and validate a customer email address when sending a chat message.
 - [x] Store the address with the chat and show it only in the owner desk.
