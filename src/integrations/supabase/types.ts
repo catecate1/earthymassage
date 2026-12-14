@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           ai_reply: string | null
           created_at: string
+          customer_email: string | null
           id: string
           ip_address: string | null
           owner_online: boolean
@@ -31,6 +32,7 @@ export type Database = {
         Insert: {
           ai_reply?: string | null
           created_at?: string
+          customer_email?: string | null
           id?: string
           ip_address?: string | null
           owner_online?: boolean
@@ -43,6 +45,7 @@ export type Database = {
         Update: {
           ai_reply?: string | null
           created_at?: string
+          customer_email?: string | null
           id?: string
           ip_address?: string | null
           owner_online?: boolean

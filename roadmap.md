@@ -1,5 +1,11 @@
 # Roadmap
 
+## Chat customer email and owner alerts
+- [x] Require and validate a customer email address when sending a chat message.
+- [x] Store the address with the chat and show it only in the owner desk.
+- [x] Email the project owner about each new customer message without duplicating retries.
+- [x] Verify a real chat submission, its stored address, and the owner notification; remove only the test messages.
+
 ## New December special
 - [x] Replace the December Early-Bird offer with $10 off 60 minutes (eb102), $15 off 75 minutes (152), and $20 off 90 minutes (eb220).
 - [x] Show “Begins December 14,” without early-bird hours or an end date; retain the Loyalty Reward below.

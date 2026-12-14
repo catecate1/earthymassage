@@ -1,4 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { notifyOwner } from "npm:@lovable.dev/email-js@0.12.0";
+import { normalizeCustomerEmail } from "../_shared/customer-email.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -37,8 +39,33 @@ Deno.serve(async (req) => {
     if (body.action === "send") {
       const message = String(body.message ?? "").trim().slice(0, 2000);
       if (!message) return json({ error: "empty" }, 400);
+      const trap = String(body.website ?? "").trim();
+      const customerEmail = normalizeCustomerEmail(body.email);
+      if (!trap && !customerEmail) return json({ error: "valid email required" }, 400);
       const { data: st } = await db.from("owner_status").select("is_online").eq("id", true).maybeSingle();
-      await db.from("chat_logs").insert({ visitor_token: token, ip_address: ip, user_agent: ua, user_message: message, owner_online: !!st?.is_online });
+      const { data: inserted, error: insertError } = await db.from("chat_logs").insert({
+        visitor_token: token,
+        ip_address: ip,
+        user_agent: ua,
+        customer_email: customerEmail,
+        user_message: message,
+        owner_online: !!st?.is_online,
+      }).select("id").single();
+      if (insertError) throw insertError;
+      if (trap) return json({ ok: true });
+
+      const notification = await notifyOwner(
+        {
+          subject: "New website chat message",
+          text: `Customer email: ${customerEmail}\n\n${message}\n\nOpen your Owner Desk to view and reply to this chat.`,
+          replyTo: customerEmail,
+        },
+        {
+          apiKey: Deno.env.get("LOVABLE_API_KEY"),
+          idempotencyKey: `chat-${inserted.id}`,
+        },
+      );
+      console.log("owner notification", JSON.stringify(notification));
       return json({ ok: true });
     }
 

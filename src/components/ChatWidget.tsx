@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { MessageCircle, X, Send } from "lucide-react";
 import { callVisitor } from "@/lib/visitor";
+import { normalizeCustomerEmail } from "../../supabase/functions/_shared/customer-email";
 import { Button } from "@/components/ui/button";
 
 type Msg = { id: string; user_message: string; owner_reply: string | null };
@@ -11,7 +12,10 @@ const ChatWidget = () => {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [online, setOnline] = useState(false);
+  const [email, setEmail] = useState("");
   const [text, setText] = useState("");
+  const [trap, setTrap] = useState("");
+  const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -36,16 +40,29 @@ const ChatWidget = () => {
     return () => clearInterval(id);
   }, [open]);
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), [msgs]);
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [msgs]);
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!text.trim()) return;
+    const customerEmail = normalizeCustomerEmail(email);
+    if (!text.trim() || !customerEmail) return;
     setSending(true);
-    await callVisitor({ action: "send", message: text });
-    setText("");
-    setSending(false);
-    poll();
+    setError("");
+    try {
+      const { data, error: sendError } = await callVisitor({ action: "send", email: customerEmail, message: text, website: trap });
+      if (sendError || data?.error) {
+        setError("Your message wasn't sent. Please try again or call 413-327-8496.");
+        return;
+      }
+      setText("");
+      poll();
+    } catch {
+      setError("Your message wasn't sent. Please try again or call 413-327-8496.");
+    } finally {
+      setSending(false);
+    }
   };
 
   if (isAdmin) return null;
@@ -79,15 +96,45 @@ const ChatWidget = () => {
             ))}
             <div ref={endRef} />
           </div>
-          <form onSubmit={send} className="flex border-t border-border">
+          <form onSubmit={send} className="border-t border-border">
             <input
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              maxLength={2000}
-              placeholder="Type a message…"
-              className="flex-1 px-3 py-2 font-body text-sm bg-card text-foreground outline-none"
+              type="text"
+              name="website"
+              value={trap}
+              onChange={(e) => setTrap(e.target.value)}
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
             />
-            <Button type="submit" size="icon" disabled={sending} aria-label="Send"><Send className="w-4 h-4" /></Button>
+            <label htmlFor="chat-email" className="sr-only">Email address</label>
+            <input
+              id="chat-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              maxLength={254}
+              placeholder="Your email address"
+              autoComplete="email"
+              required
+              disabled={sending}
+              className="w-full border-b border-border px-3 py-2 font-body text-sm bg-card text-foreground outline-none"
+            />
+            {error && <p role="alert" className="px-3 pt-2 font-body text-xs text-destructive">{error}</p>}
+            <div className="flex">
+              <label htmlFor="chat-message" className="sr-only">Message</label>
+              <input
+                id="chat-message"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                maxLength={2000}
+                placeholder="Type a message…"
+                required
+                disabled={sending}
+                className="flex-1 px-3 py-2 font-body text-sm bg-card text-foreground outline-none"
+              />
+              <Button type="submit" size="icon" disabled={sending} aria-label="Send"><Send className="w-4 h-4" /></Button>
+            </div>
           </form>
         </div>
       )}

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-type Chat = { id: string; created_at: string; visitor_token: string | null; ip_address: string | null; user_message: string; owner_reply: string | null };
+type Chat = { id: string; created_at: string; visitor_token: string | null; ip_address: string | null; customer_email: string | null; user_message: string; owner_reply: string | null };
 type Visit = { id: string; visitor_token: string; ip_address: string | null; user_agent: string | null; current_page: string | null; pages: unknown; first_seen: string; last_seen: string };
 type Tag = { visitor_token: string; name: string | null; notes: string | null };
 
@@ -164,6 +164,11 @@ const Admin = () => {
                 <p className="font-body text-xs text-muted-foreground mb-1">
                   {fmt(c.created_at)} · IP {c.ip_address ?? "unknown"}{tagFor(c.visitor_token) && <> · <strong>{tagFor(c.visitor_token)}</strong></>}
                 </p>
+                {c.customer_email && (
+                  <p className="font-body text-sm mb-2">
+                    Email: <a className="text-primary underline" href={`mailto:${c.customer_email}`}>{c.customer_email}</a>
+                  </p>
+                )}
                 <p className="font-body text-foreground mb-2">{c.user_message}</p>
                 {c.owner_reply ? (
                   <p className="font-body text-sm text-primary">You: {c.owner_reply}</p>
