@@ -4,9 +4,10 @@ interface PageHeaderProps {
   title: string;
   subtitle: string;
   dividerSrc?: string;
+  artClassName?: string;
 }
 
-const PageHeader = ({ title, subtitle, dividerSrc }: PageHeaderProps) => {
+const PageHeader = ({ title, subtitle, dividerSrc, artClassName }: PageHeaderProps) => {
   return (
     <div className="holiday-page-header pt-28 pb-4">
       <div className="container text-center">
@@ -16,7 +17,7 @@ const PageHeader = ({ title, subtitle, dividerSrc }: PageHeaderProps) => {
         <img
           src={dividerSrc || christmasDivider}
           alt=""
-          className="holiday-header-art mx-auto max-w-md md:max-w-lg w-full h-auto"
+          className={`holiday-header-art mx-auto w-full h-auto ${artClassName || "max-w-md md:max-w-lg"}`}
           loading="lazy"
         />
       </div>

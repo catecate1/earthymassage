@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 
 import hotTowelsImage from "@/assets/services-head-near.png.asset.json";
+import santaSleighBanner from "@/assets/services-santa-sleigh.png.asset.json";
 
 const services = [
   {
@@ -44,13 +45,6 @@ const services = [
     description: "A focused session for the feet using gentle pressure on reflex points to encourage relaxation and whole-body balance.",
     popular: false,
   },
-  {
-    title: "Foot Reflexology",
-    duration: "60 min",
-    price: "$60",
-    description: "A longer, more thorough foot reflexology session with extra time to soften tired feet and support overall calm.",
-    popular: false,
-  },
 ];
 
 const enhancements = [
@@ -64,6 +58,8 @@ const Services = () => {
       <PageHeader
         title="Services"
         subtitle="Swedish body-work sessions crafted for your comfort and healing."
+        dividerSrc={new URL(santaSleighBanner.url, "https://earthymassage.lovable.app").href}
+        artClassName="max-w-3xl md:max-w-4xl"
       />
 
       <section className="py-16 bg-background">

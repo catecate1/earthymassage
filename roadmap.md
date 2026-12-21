@@ -1,5 +1,9 @@
 # Roadmap
 
+## Services holiday update
+- [x] Remove the 60-minute Foot Reflexology service while keeping the 30-minute option.
+- [x] Add Santa's sleigh with a wavy Merry Christmas banner to the Services header and verify it in the preview.
+
 ## Specials through Christmas Eve
 - [x] Remove the December Early-Bird offers from the Specials page.
 - [x] Keep the permanent Loyalty Reward visible while the new offers are pending.
