@@ -7,7 +7,8 @@
 ## Specials through Christmas Eve
 - [x] Remove the December Early-Bird offers from the Specials page.
 - [x] Keep the permanent Loyalty Reward visible while the new offers are pending.
-- [ ] Add the new specials, visible immediately through Christmas Eve, December 24, 2026 — waiting for services, discounts, and codes.
+- [x] Add $15 off any 60-minute service (h6015), $20 off 75-minute Swedish body-work (h7520), and $25 off 90-minute Swedish body-work (h9025), visible immediately through Christmas Eve, December 24, 2026.
+- [x] Verify the three offers, codes, date window, and Loyalty Reward placement in the preview and tests.
 
 ## December early-bird hours
 - [x] Restore the early-bird name and 8 AM–2 PM hours without changing discounts, codes, beginning date, or Loyalty Reward.

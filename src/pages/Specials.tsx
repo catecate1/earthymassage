@@ -7,6 +7,11 @@ import PageHeader from "@/components/PageHeader";
 import DiscountWheel from "@/components/DiscountWheel";
 import { isWheelLive } from "@/lib/discount-wheel";
 import {
+  HOLIDAY_SPECIAL_DATES,
+  HOLIDAY_SPECIAL_OFFERS,
+  isHolidaySpecialLive,
+} from "@/lib/holiday-special";
+import {
   PRICE_MATCH_PRICE,
   PRICE_MATCH_TERMS,
   PRICE_MATCH_TITLE,
@@ -44,6 +49,35 @@ const Specials = () => {
 
       <section className="py-16 bg-background">
         <div className="container">
+          {isHolidaySpecialLive() && (
+            <div className="max-w-xl mx-auto mb-12">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
+                <h3 className="font-display text-xl text-foreground mb-2">Holiday Specials</h3>
+                <p className="text-muted-foreground font-body text-sm mb-6">
+                  {HOLIDAY_SPECIAL_DATES}
+                </p>
+                <div className="divide-y divide-border/30">
+                  {HOLIDAY_SPECIAL_OFFERS.map((offer) => (
+                    <div key={offer.code} className="py-5 first:pt-0 last:pb-0">
+                      <h4 className="font-display text-lg text-foreground mb-2">
+                        {offer.service}
+                      </h4>
+                      <p className="font-display text-2xl text-primary mb-2">${offer.discount.toFixed(2)} Off</p>
+                      <p className="text-muted-foreground font-body text-sm leading-relaxed">
+                        Use promo code <span className="font-bold text-foreground">{offer.code}</span> when booking online.
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          )}
+
           <div className="grid md:grid-cols-1 gap-8 max-w-xl mx-auto">
             <div
               className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
