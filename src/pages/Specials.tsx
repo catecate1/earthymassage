@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
+import santaSleighBanner from "@/assets/services-santa-sleigh.png.asset.json";
 import DiscountWheel from "@/components/DiscountWheel";
 import { isWheelLive } from "@/lib/discount-wheel";
 import {
@@ -45,7 +46,10 @@ const Specials = () => {
       <Navbar />
       <PageHeader
         title="Current Specials"
-        subtitle="Take advantage of these limited-time offers and treat yourself." />
+        subtitle="Take advantage of these limited-time offers and treat yourself."
+        dividerSrc={new URL(santaSleighBanner.url, "https://earthymassage.lovable.app").href}
+        artClassName="max-w-3xl md:max-w-4xl"
+      />
 
       <section className="py-16 bg-background">
         <div className="container">
