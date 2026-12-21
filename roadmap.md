@@ -1,5 +1,10 @@
 # Roadmap
 
+## Specials through Christmas Eve
+- [x] Remove the December Early-Bird offers from the Specials page.
+- [x] Keep the permanent Loyalty Reward visible while the new offers are pending.
+- [ ] Add the new specials, visible immediately through Christmas Eve, December 24, 2026 — waiting for services, discounts, and codes.
+
 ## December early-bird hours
 - [x] Restore the early-bird name and 8 AM–2 PM hours without changing discounts, codes, beginning date, or Loyalty Reward.
 - [x] Verify the hours in the preview and the specials tests.
