@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
+import HolidayGarland from "@/components/HolidayGarland";
 import santaSleighBanner from "@/assets/services-santa-sleigh.png.asset.json";
 import DiscountWheel from "@/components/DiscountWheel";
 import { isWheelLive } from "@/lib/discount-wheel";
@@ -60,7 +61,8 @@ const Specials = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
+                className="relative bg-card rounded-lg px-12 py-14 sm:px-14 shadow-soft border border-border/30 text-center">
+                <HolidayGarland />
                 <h3 className="font-display text-xl text-foreground mb-2">Holiday Specials</h3>
                 <p className="text-muted-foreground font-body text-sm mb-6">
                   {HOLIDAY_SPECIAL_DATES}
