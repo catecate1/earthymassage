@@ -124,7 +124,7 @@ const Services = () => {
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                   className="bg-card rounded-lg p-6 shadow-soft border border-border/30 text-center"
                 >
-                  <h3 className="font-display text-lg text-foreground mb-1">{e.title}</h3>
+                  <h3 className="font-display text-xl text-foreground mb-1">{e.title}</h3>
                   <p className="text-primary font-body font-semibold text-sm mb-2">{e.price}</p>
                   {e.description && <p className="text-muted-foreground font-body text-sm">{e.description}</p>}
                 </motion.div>
