@@ -48,7 +48,7 @@ const services = [
 ];
 
 const enhancements = [
-  { title: "Coming Soon", price: "", description: "New enhancements are on the way.  Stay tuned!" },
+  { title: "Shower", price: "$6.00", description: "" },
 ];
 
 const Services = () => {
@@ -126,7 +126,7 @@ const Services = () => {
                 >
                   <h3 className="font-display text-lg text-foreground mb-1">{e.title}</h3>
                   <p className="text-primary font-body font-semibold text-sm mb-2">{e.price}</p>
-                  <p className="text-muted-foreground font-body text-sm">{e.description}</p>
+                  {e.description && <p className="text-muted-foreground font-body text-sm">{e.description}</p>}
                 </motion.div>
               ))}
             </div>
