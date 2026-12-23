@@ -5,6 +5,11 @@ import { Sparkles, Calendar } from "lucide-react";
 
 const updates = [
   {
+    date: "December 2026",
+    title: "Shower Is Back as an Option",
+    body: "The shower is back as an option for your visit.  It's $6.00 and can be added to your session.",
+  },
+  {
     date: "August 2026",
     title: "Credit Cards Now Accepted In-Office",
     body: "I now accept credit and debit cards right in the office at the time of your session, in addition to cash.  Online card payments through booking are still available too.",
