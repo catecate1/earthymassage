@@ -48,7 +48,7 @@ const services = [
 ];
 
 const enhancements = [
-  { title: "Shower", price: "$6.00", description: "" },
+  { title: "Shower", price: "$6.00 each", description: "Take one when you arrive, after your session, or both." },
 ];
 
 const Services = () => {

@@ -7,7 +7,7 @@ const updates = [
   {
     date: "December 2026",
     title: "Shower Is Back as an Option",
-    body: "The shower is back as an option for your visit.  It's $6.00 and can be added to your session.",
+    body: "The shower is back as an option for your visit.  You can take one when you arrive, after your session, or both.  $6.00 each.",
   },
   {
     date: "August 2026",
