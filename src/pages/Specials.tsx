@@ -82,6 +82,15 @@ const Specials = () => {
             </div>
           )}
 
+          <div className="max-w-xl mx-auto mb-12">
+            <div className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
+              <h3 className="font-display text-xl text-foreground mb-2">Rain Check</h3>
+              <p className="text-muted-foreground font-body text-base leading-relaxed">
+                Missed the holiday specials? Rain Check details and promo codes are coming soon.
+              </p>
+            </div>
+          </div>
+
           <div className="grid md:grid-cols-1 gap-8 max-w-xl mx-auto">
             <div
               className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
