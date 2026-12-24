@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import santaSleighBanner from "@/assets/services-santa-sleigh.png.asset.json";
+import rainCheckTicket from "@/assets/rain-check-ticket.png.asset.json";
 import DiscountWheel from "@/components/DiscountWheel";
 import { isWheelLive } from "@/lib/discount-wheel";
 import {
@@ -85,6 +86,13 @@ const Specials = () => {
           <div className="max-w-xl mx-auto mb-12">
             <div className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
               <h3 className="font-display text-xl text-foreground mb-2">Rain Check</h3>
+              <img
+                src={new URL(rainCheckTicket.url, "https://earthymassage.lovable.app").href}
+                alt="Old-fashioned ticket with Rain Check written on it"
+                className="w-full max-w-sm mx-auto mb-6 rounded-md"
+                width={1536}
+                height={1024}
+              />
               <p className="text-muted-foreground font-body text-base leading-relaxed mb-6">
                 Missed the holiday specials? Here's your Rain Check for the same discounts.
               </p>
