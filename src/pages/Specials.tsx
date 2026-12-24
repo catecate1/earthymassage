@@ -85,7 +85,6 @@ const Specials = () => {
 
           <div className="max-w-xl mx-auto mb-12">
             <div className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
-              <h3 className="font-display text-xl text-foreground mb-2">Rain Check</h3>
               <img
                 src={new URL(rainCheckTicket.url, "https://earthymassage.lovable.app").href}
                 alt="Old-fashioned ticket with Rain Check written on it"
