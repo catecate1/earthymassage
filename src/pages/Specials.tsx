@@ -85,9 +85,18 @@ const Specials = () => {
           <div className="max-w-xl mx-auto mb-12">
             <div className="bg-card rounded-lg p-8 shadow-soft border border-border/30 text-center">
               <h3 className="font-display text-xl text-foreground mb-2">Rain Check</h3>
-              <p className="text-muted-foreground font-body text-base leading-relaxed">
-                Missed the holiday specials? Rain Check details and promo codes are coming soon.
+              <p className="text-muted-foreground font-body text-base leading-relaxed mb-6">
+                Missed the holiday specials? Here's your Rain Check for the same discounts.
               </p>
+              <div className="divide-y divide-border/30">
+                {HOLIDAY_SPECIAL_OFFERS.map((offer) => (
+                  <div key={offer.service} className="py-5 first:pt-0 last:pb-0">
+                    <h4 className="font-display text-lg text-foreground mb-2">{offer.service}</h4>
+                    <p className="font-display text-2xl text-[hsl(var(--patriotic-red))]">${offer.discount.toFixed(2)} Off</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-muted-foreground font-body text-sm mt-6">Rain Check promo codes are coming soon.</p>
             </div>
           </div>
 
