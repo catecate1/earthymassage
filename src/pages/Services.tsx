@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 
-import hotTowelsImage from "@/assets/services-head-near.png.asset.json";
+import newYearImage from "@/assets/services-new-year.png.asset.json";
 import santaSleighBanner from "@/assets/services-santa-sleigh.png.asset.json";
 
 const services = [
@@ -73,13 +73,12 @@ const Services = () => {
             >
               <div className="space-y-6">
                 <img
-                  src={new URL(hotTowelsImage.url, "https://earthymassage.lovable.app").href}
-                  alt="Man resting face down with a towel covering his hips and steaming hot towels on his back and legs"
-                  className="rounded-lg shadow-card w-full object-cover"
+                  src={new URL(newYearImage.url, "https://earthymassage.lovable.app").href}
+                  alt="Happy New Year 2027 with gold fireworks, stars, and ribbons on a forest-green background"
+                  className="rounded-lg shadow-card w-full aspect-[3/4] object-cover"
+                  width={1104}
+                  height={1472}
                 />
-                <p className="text-center text-lg font-body text-muted-foreground">
-                  Optional Hot Towels
-                </p>
               </div>
             </motion.div>
 
