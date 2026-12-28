@@ -2,18 +2,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 
-import { Info, HandHelping, ShieldCheck, Droplets, Clock, Armchair, Gift } from "lucide-react";
+import { HandHelping, ShieldCheck, Droplets, Clock, Armchair, Gift } from "lucide-react";
 
 const sections = [
-  {
-    icon: Info,
-    title: "What to Expect",
-    items: [
-      "A brief health intake form will be completed before your first session.",
-      "You may undress to your comfort level.",
-      "You will be draped with your choice of a bath sized towel to cover the midsection or sheet for the entire body — the area being worked on is uncovered.",
-    ],
-  },
   {
     icon: HandHelping,
     title: "Who Is This Body-Work For?",
@@ -60,20 +51,9 @@ const InformedChoices = () => {
                 <s.icon className="w-6 h-6 text-primary" />
                 <h2 className="font-display text-xl text-foreground">{s.title}</h2>
               </div>
-              {"items" in s && s.items ? (
-                <ul className="space-y-2">
-                  {s.items.map((item, i) => (
-                    <li key={i} className="font-body text-sm text-muted-foreground flex items-start gap-2">
-                      <span className="text-primary mt-1">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                  {"text" in s ? s.text : ""}
-                </p>
-              )}
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                {s.text}
+              </p>
             </div>
           ))}
 
