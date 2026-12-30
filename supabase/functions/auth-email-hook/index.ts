@@ -126,6 +126,7 @@ const handler = createAuthEmailHandler({
   apiKey: Deno.env.get('LOVABLE_API_KEY')!,
   from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
   senderDomain: SENDER_DOMAIN,
+  replyTo: { name: SITE_NAME, address: "support2@earthy-wellness.com" },
   sendUrl: Deno.env.get('LOVABLE_SEND_URL'),
   emails: {
     signup: {
