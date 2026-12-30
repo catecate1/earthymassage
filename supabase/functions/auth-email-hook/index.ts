@@ -15,7 +15,7 @@ const corsHeaders = {
 }
 
 // Configuration
-const SITE_NAME = "Earthy Massage"
+const SITE_NAME = "Earthy Wellness"
 const SENDER_DOMAIN = "notify.earthy-wellness.com"
 const ROOT_DOMAIN = "earthy-wellness.com"
 const FROM_DOMAIN = "notify.earthy-wellness.com"
